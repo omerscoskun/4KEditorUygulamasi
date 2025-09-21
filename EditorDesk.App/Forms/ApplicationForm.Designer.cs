@@ -59,7 +59,7 @@
             // 
             // lblAuthorName
             // 
-            lblAuthorName.Location = new Point(24, 24);
+            lblAuthorName.Location = new Point(29, 28);
             lblAuthorName.Margin = new Padding(4, 0, 4, 0);
             lblAuthorName.Name = "lblAuthorName";
             lblAuthorName.Size = new Size(120, 29);
@@ -70,7 +70,7 @@
             // txtAuthorName
             // 
             txtAuthorName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtAuthorName.Location = new Point(156, 24);
+            txtAuthorName.Location = new Point(157, 24);
             txtAuthorName.Margin = new Padding(4);
             txtAuthorName.Name = "txtAuthorName";
             txtAuthorName.Size = new Size(666, 35);
@@ -78,7 +78,7 @@
             // 
             // lblAuthorEmail
             // 
-            lblAuthorEmail.Location = new Point(25, 110);
+            lblAuthorEmail.Location = new Point(29, 110);
             lblAuthorEmail.Margin = new Padding(4, 0, 4, 0);
             lblAuthorEmail.Name = "lblAuthorEmail";
             lblAuthorEmail.Size = new Size(120, 29);
@@ -97,10 +97,10 @@
             // 
             // lblTitle
             // 
-            lblTitle.Location = new Point(25, 67);
+            lblTitle.Location = new Point(0, 71);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(120, 29);
+            lblTitle.Size = new Size(149, 29);
             lblTitle.TabIndex = 2;
             lblTitle.Text = "Eser Başlığı:";
             lblTitle.TextAlign = ContentAlignment.MiddleRight;
@@ -116,7 +116,7 @@
             // 
             // lblFile
             // 
-            lblFile.Location = new Point(24, 196);
+            lblFile.Location = new Point(29, 196);
             lblFile.Margin = new Padding(4, 0, 4, 0);
             lblFile.Name = "lblFile";
             lblFile.Size = new Size(120, 29);
@@ -127,7 +127,7 @@
             // txtFilePath
             // 
             txtFilePath.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtFilePath.Location = new Point(156, 196);
+            txtFilePath.Location = new Point(161, 196);
             txtFilePath.Margin = new Padding(4);
             txtFilePath.Name = "txtFilePath";
             txtFilePath.ReadOnly = true;
@@ -159,7 +159,7 @@
             // 
             // lblSubmittedAt
             // 
-            lblSubmittedAt.Location = new Point(24, 253);
+            lblSubmittedAt.Location = new Point(29, 254);
             lblSubmittedAt.Margin = new Padding(4, 0, 4, 0);
             lblSubmittedAt.Name = "lblSubmittedAt";
             lblSubmittedAt.Size = new Size(120, 29);
@@ -169,7 +169,7 @@
             // 
             // lblSubmittedAtValue
             // 
-            lblSubmittedAtValue.Location = new Point(156, 253);
+            lblSubmittedAtValue.Location = new Point(161, 253);
             lblSubmittedAtValue.Margin = new Padding(4, 0, 4, 0);
             lblSubmittedAtValue.Name = "lblSubmittedAtValue";
             lblSubmittedAtValue.Size = new Size(240, 29);
@@ -198,7 +198,7 @@
             // 
             // lblAuthorNote
             // 
-            lblAuthorNote.Location = new Point(24, 301);
+            lblAuthorNote.Location = new Point(29, 301);
             lblAuthorNote.Margin = new Padding(4, 0, 4, 0);
             lblAuthorNote.Name = "lblAuthorNote";
             lblAuthorNote.Size = new Size(120, 29);
@@ -209,7 +209,7 @@
             // txtAuthorNote
             // 
             txtAuthorNote.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtAuthorNote.Location = new Point(157, 301);
+            txtAuthorNote.Location = new Point(161, 301);
             txtAuthorNote.Margin = new Padding(4);
             txtAuthorNote.Multiline = true;
             txtAuthorNote.Name = "txtAuthorNote";
@@ -219,10 +219,10 @@
             // 
             // lblNotes
             // 
-            lblNotes.Location = new Point(24, 658);
+            lblNotes.Location = new Point(-32, 658);
             lblNotes.Margin = new Padding(4, 0, 4, 0);
             lblNotes.Name = "lblNotes";
-            lblNotes.Size = new Size(120, 29);
+            lblNotes.Size = new Size(181, 29);
             lblNotes.TabIndex = 11;
             lblNotes.Text = "Editör Notu:";
             lblNotes.TextAlign = ContentAlignment.MiddleRight;
@@ -230,7 +230,7 @@
             // txtNotes
             // 
             txtNotes.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtNotes.Location = new Point(157, 658);
+            txtNotes.Location = new Point(161, 658);
             txtNotes.Margin = new Padding(4);
             txtNotes.Multiline = true;
             txtNotes.Name = "txtNotes";
@@ -259,11 +259,10 @@
             btnCancel.Size = new Size(102, 36);
             btnCancel.TabIndex = 7;
             btnCancel.Text = "İptal";
-            btnCancel.Click += btnCancel_Click;
             // 
             // lblPhone
             // 
-            lblPhone.Location = new Point(24, 153);
+            lblPhone.Location = new Point(29, 153);
             lblPhone.Margin = new Padding(4, 0, 4, 0);
             lblPhone.Name = "lblPhone";
             lblPhone.Size = new Size(120, 29);
@@ -274,7 +273,7 @@
             // txtPhone
             // 
             txtPhone.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtPhone.Location = new Point(156, 153);
+            txtPhone.Location = new Point(157, 153);
             txtPhone.Margin = new Padding(4);
             txtPhone.Name = "txtPhone";
             txtPhone.Size = new Size(666, 35);

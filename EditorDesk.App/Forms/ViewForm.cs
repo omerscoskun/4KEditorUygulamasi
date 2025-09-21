@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using EditorDesk.Application.Dto;
+using EditorDesk.Application.Utils;
 
 namespace EditorDesk.App.Forms
 {
@@ -27,8 +28,8 @@ namespace EditorDesk.App.Forms
             lblEmailText.Text = dto.AuthorEmail;
             lblPhoneText.Text = dto.Phone;
             lblTitleText.Text = dto.Title;
-            txtAuthorNoteText.Text = NormalizeNewLines(dto.AuthorNote);
-            txtEditorNoteText.Text  = NormalizeNewLines(dto.EditorNotes);
+            txtAuthorNoteText.Text = TextHelper.NormalizeNewLines(dto.AuthorNote);
+            txtEditorNoteText.Text  = TextHelper.NormalizeNewLines(dto.EditorNotes);
             lblSubmittedAtText.Text = dto.SubmittedAt.ToString("g");
             lblDecisionText.Text = dto.Decision.ToString();
             lblEditorText.Text = dto.EditorName ?? string.Empty;
@@ -60,21 +61,5 @@ namespace EditorDesk.App.Forms
                 MessageBox.Show("Dosya açılamadı:\n" + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private static string NormalizeNewLines(string? input)
-        {
-            if (string.IsNullOrWhiteSpace(input))
-                return string.Empty;
-
-            // Tüm varyasyonları tek tipe indir: \n
-            var t = input.Replace("\r\n", "\n").Replace("\r", "\n");
-
-            // İstersen gereksiz fazla boş satırları da sadeleştir:
-            while (t.Contains("\n\n\n"))
-                t = t.Replace("\n\n\n", "\n\n");
-
-            // Son olarak Windows formatına çevir
-            return t.Replace("\n", "\r\n");
-        }
-
     }
 }

@@ -1,7 +1,4 @@
-﻿using EditorDesk.Application.Dto;
-using EditorDesk.Application.Interfaces;
-using EditorDesk.Domain.Enum;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,6 +8,10 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using EditorDesk.Application.Dto;
+using EditorDesk.Application.Interfaces;
+using EditorDesk.Application.Utils;
+using EditorDesk.Domain.Enum;
 
 namespace EditorDesk.App.Forms
 {
@@ -30,10 +31,6 @@ namespace EditorDesk.App.Forms
             InitializeComponent();
             _service = service;
             // Sadece tek bir event bağlanmalı:
-            btnBrowseFile.Click += btnBrowseFile_Click_1;
-            btnOpenFile.Click += btnOpenFile_Click_1;
-            btnSave.Click += btnSave_Click_1;
-            btnCancel.Click += btnCancel_Click;
         }
 
         // >>> HATANIN ÇÖZÜMÜ: Bu metodu ekliyoruz <<<
@@ -49,8 +46,8 @@ namespace EditorDesk.App.Forms
             txtAuthorEmail.Text = dto.AuthorEmail;
             txtPhone.Text = dto.Phone;
             txtTitle.Text = dto.Title;
-            txtAuthorNote.Text = dto.AuthorNote ?? string.Empty;
-            txtNotes.Text = dto.EditorNotes ?? string.Empty;
+            txtAuthorNote.Text = TextHelper.NormalizeNewLines(dto.AuthorNote) ?? string.Empty;
+            txtNotes.Text = TextHelper.NormalizeNewLines(dto.EditorNotes) ?? string.Empty;
             txtFilePath.Text = dto.FilePath ?? string.Empty;
 
             Text = "Başvuru Düzenle";
@@ -178,32 +175,6 @@ namespace EditorDesk.App.Forms
         {
             // Türkiye formatı: 05xxxxxxxxx veya +905xxxxxxxxx
             return System.Text.RegularExpressions.Regex.IsMatch(phone ?? "", @"^(\+90|0)?5\d{9}$");
-        }
-        private void tlpRoot_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void btnSave_Click_1(object sender, EventArgs e)
-        {
-            
-        }
-
-
-
-        private void btnCancel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnOpenFile_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnBrowseFile_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
