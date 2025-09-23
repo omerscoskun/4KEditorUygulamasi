@@ -14,7 +14,10 @@ namespace EditorDesk.Infrastructure.Excel
     public class ClosedXmlSubmissionRepository(LocalSettingsManager settings) : ISubmissionRepository
     {
         private const string Sheet = "Submissions";
-        private static readonly string[] Headers = ["Id", "Yazar Adı", "Yazar Email", "Telefon", "Eser", "Başvurulan Tarih", "Karar", "Karar Tarihi", "Yazar Notu", "Editör Notları", "Dosya Yolu"];
+        private static readonly string[] Headers = [
+            "Id", "Yazar Adı", "Yazar Email", "Telefon", "Kaynak", "Eser", "Başvurulan Tarih", "Karar",
+            "Kararı Veren Editör", "Karar Tarihi", "Yazar Notu", "Editör Notları", "Dosya Yolu"
+        ];
 
         private XLWorkbook OpenOrCreate()
         {
@@ -36,6 +39,7 @@ namespace EditorDesk.Infrastructure.Excel
             return -1;
         }
 
+        // Okuma
         public async Task<IReadOnlyList<Submission>> GetAllAsync(CancellationToken _ = default)
         {
             using var wb = OpenOrCreate();
@@ -50,19 +54,22 @@ namespace EditorDesk.Infrastructure.Excel
                     AuthorName = ws.Cell(r, 2).GetString(),
                     AuthorEmail = ws.Cell(r, 3).GetString(),
                     Phone = ws.Cell(r, 4).GetString(),
-                    Title = ws.Cell(r, 5).GetString(),
-                    SubmittedAt = ws.Cell(r, 6).GetDateTime(),
-                    Decision = Enum.TryParse(ws.Cell(r, 7).GetString(), out Decision d) ? d : Decision.Bos,
-                    DecisionAt = ws.Cell(r, 8).IsEmpty() ? null : ws.Cell(r, 8).GetDateTime(),
-                    AuthorNote = ws.Cell(r, 9).GetString(),
-                    EditorNotes = ws.Cell(r, 10).GetString(),
-                    FilePath = ws.Cell(r, 11).GetString(),
+                    Source = Enum.TryParse(ws.Cell(r, 5).GetString(), out SourceType k) ? k : SourceType.Belirtilmemis,
+                    Title = ws.Cell(r, 6).GetString(),
+                    SubmittedAt = ws.Cell(r, 7).GetDateTime(),
+                    Decision = Enum.TryParse(ws.Cell(r, 8).GetString(), out Decision d) ? d : Decision.Bos,
+                    EditorName = ws.Cell(r, 9).GetString(),
+                    DecisionAt = ws.Cell(r, 10).IsEmpty() ? null : ws.Cell(r, 10).GetDateTime(),
+                    AuthorNote = ws.Cell(r, 11).GetString(),
+                    EditorNotes = ws.Cell(r, 12).GetString(),
+                    FilePath = ws.Cell(r, 13).GetString(),
                 };
                 list.Add(s);
             }
             return await Task.FromResult(list);
         }
 
+        // Yazma (AddAsync ve UpdateAsync)
         public async Task AddAsync(Submission s, CancellationToken _ = default)
         {
             if (s.Id == Guid.Empty) s.Id = Guid.NewGuid();
@@ -74,13 +81,15 @@ namespace EditorDesk.Infrastructure.Excel
             ws.Cell(next, 2).Value = s.AuthorName;
             ws.Cell(next, 3).Value = s.AuthorEmail;
             ws.Cell(next, 4).Value = s.Phone;
-            ws.Cell(next, 5).Value = s.Title;
-            ws.Cell(next, 6).Value = s.SubmittedAt;
-            ws.Cell(next, 7).Value = s.Decision.ToString();
-            ws.Cell(next, 8).Value = s.DecisionAt;
-            ws.Cell(next, 9).Value = s.AuthorNote;
-            ws.Cell(next, 10).Value = s.EditorNotes;
-            ws.Cell(next, 11).Value = s.FilePath;
+            ws.Cell(next, 5).Value = s.Source.ToString();
+            ws.Cell(next, 6).Value = s.Title;
+            ws.Cell(next, 7).Value = s.SubmittedAt;
+            ws.Cell(next, 8).Value = s.Decision.ToString();
+            ws.Cell(next, 9).Value = s.EditorName;
+            ws.Cell(next, 10).Value = s.DecisionAt;
+            ws.Cell(next, 11).Value = s.AuthorNote;
+            ws.Cell(next, 12).Value = s.EditorNotes;
+            ws.Cell(next, 13).Value = s.FilePath;
 
             wb.SaveAs(settings.ExcelPath);
             await Task.CompletedTask;
@@ -96,13 +105,15 @@ namespace EditorDesk.Infrastructure.Excel
             ws.Cell(row, 2).Value = s.AuthorName;
             ws.Cell(row, 3).Value = s.AuthorEmail;
             ws.Cell(row, 4).Value = s.Phone;
-            ws.Cell(row, 5).Value = s.Title;
-            ws.Cell(row, 6).Value = s.SubmittedAt;
-            ws.Cell(row, 7).Value = s.Decision.ToString();
-            ws.Cell(row, 8).Value = s.DecisionAt;
-            ws.Cell(row, 9).Value = s.AuthorNote;
-            ws.Cell(row, 10).Value = s.EditorNotes;
-            ws.Cell(row, 11).Value = s.FilePath;
+            ws.Cell(row, 5).Value = s.Source.ToString();
+            ws.Cell(row, 6).Value = s.Title;
+            ws.Cell(row, 7).Value = s.SubmittedAt;
+            ws.Cell(row, 8).Value = s.Decision.ToString();
+            ws.Cell(row, 9).Value = s.EditorName;
+            ws.Cell(row, 10).Value = s.DecisionAt;
+            ws.Cell(row, 11).Value = s.AuthorNote;
+            ws.Cell(row, 12).Value = s.EditorNotes;
+            ws.Cell(row, 13).Value = s.FilePath;
 
             wb.SaveAs(settings.ExcelPath);
             await Task.CompletedTask;

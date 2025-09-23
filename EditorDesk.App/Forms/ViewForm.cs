@@ -36,6 +36,7 @@ namespace EditorDesk.App.Forms
             lblDecisionAtText.Text = dto.DecisionAt?.ToString("g") ?? "-";
             lblFilePathText.Text = dto.FilePath ?? string.Empty;
             btnOpenFile.Enabled = !string.IsNullOrWhiteSpace(dto.FilePath) && File.Exists(dto.FilePath);
+            lblFileText.Text = dto.Source.ToString() ?? string.Empty;
         }
 
         private void btnOpenFile_Click(object? sender, EventArgs e)

@@ -35,7 +35,9 @@ namespace EditorDesk.Application.Services
                 DecisionAt = dto.DecisionAt,
                 AuthorNote = dto.AuthorNote,
                 EditorNotes = dto.EditorNotes,
-                FilePath = dto.FilePath
+                FilePath = dto.FilePath,
+                EditorName = dto.EditorName,
+                Source = dto.Source
             });
             return id;
         }
@@ -53,7 +55,9 @@ namespace EditorDesk.Application.Services
                 DecisionAt = d.DecisionAt,
                 AuthorNote = d.AuthorNote,
                 EditorNotes = d.EditorNotes,
-                FilePath = d.FilePath
+                FilePath = d.FilePath,
+                EditorName = d.EditorName,
+                Source = d.Source
             });
 
         public Task DeleteAsync(Guid id) => repo.DeleteAsync(id);
@@ -65,6 +69,7 @@ namespace EditorDesk.Application.Services
             s.DecisionAt = (decision == Decision.Bos) ? null : DateTime.Now;
             if (!string.IsNullOrWhiteSpace(editorName))
             {
+                s.EditorName = editorName; // <-- Burası önemli!
                 var editorTag = $"[Editör: {editorName}]";
                 if (string.IsNullOrWhiteSpace(s.EditorNotes))
                     s.EditorNotes = editorTag;
@@ -78,7 +83,7 @@ namespace EditorDesk.Application.Services
 
         private static SubmissionDto Map(Submission s) =>
             new(s.Id, s.AuthorName, s.AuthorEmail, s.Phone, s.Title, s.SubmittedAt,
-                s.Decision, s.DecisionAt, s.AuthorNote, s.EditorNotes, s.FilePath, GetEditorNameFromNotes(s.EditorNotes));
+                s.Decision, s.DecisionAt, s.AuthorNote, s.EditorNotes, s.FilePath, s.EditorName, s.Source);
 
         private static string? GetEditorNameFromNotes(string? notes)
         {

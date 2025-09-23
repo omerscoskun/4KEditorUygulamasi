@@ -49,6 +49,7 @@ namespace EditorDesk.App.Forms
             txtAuthorNote.Text = TextHelper.NormalizeNewLines(dto.AuthorNote) ?? string.Empty;
             txtNotes.Text = TextHelper.NormalizeNewLines(dto.EditorNotes) ?? string.Empty;
             txtFilePath.Text = dto.FilePath ?? string.Empty;
+            cmbKaynak.SelectedIndex = (int)dto.Source;
 
             Text = "Başvuru Düzenle";
             btnSave.Text = "Güncelle";
@@ -164,7 +165,8 @@ namespace EditorDesk.App.Forms
                 DecisionAt: _decisionAt,
                 AuthorNote: string.IsNullOrWhiteSpace(txtAuthorNote.Text) ? null : txtAuthorNote.Text.Trim(),
                 EditorNotes: string.IsNullOrWhiteSpace(txtNotes.Text) ? null : txtNotes.Text.Trim(),
-                FilePath: string.IsNullOrWhiteSpace(txtFilePath.Text) ? null : txtFilePath.Text.Trim()
+                FilePath: string.IsNullOrWhiteSpace(txtFilePath.Text) ? null : txtFilePath.Text.Trim(),
+                Source: (SourceType)cmbKaynak.SelectedIndex
             );
         }
 

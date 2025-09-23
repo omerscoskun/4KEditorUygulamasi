@@ -53,6 +53,8 @@
             btnOpenFile = new Button();
             txtAuthorNoteText = new TextBox();
             txtEditorNoteText = new TextBox();
+            lblFileText = new Label();
+            lblFile = new Label();
             SuspendLayout();
             // 
             // lblId
@@ -148,7 +150,7 @@
             lblEditorName.AutoSize = true;
             lblEditorName.BackColor = SystemColors.Control;
             lblEditorName.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEditorName.Location = new Point(896, 78);
+            lblEditorName.Location = new Point(896, 80);
             lblEditorName.Name = "lblEditorName";
             lblEditorName.Size = new Size(118, 30);
             lblEditorName.TabIndex = 8;
@@ -159,7 +161,7 @@
             lblEditorNotes.AutoSize = true;
             lblEditorNotes.BackColor = SystemColors.Control;
             lblEditorNotes.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEditorNotes.Location = new Point(879, 216);
+            lblEditorNotes.Location = new Point(879, 263);
             lblEditorNotes.Name = "lblEditorNotes";
             lblEditorNotes.Size = new Size(135, 30);
             lblEditorNotes.TabIndex = 9;
@@ -170,7 +172,7 @@
             lblDecisionAt.AutoSize = true;
             lblDecisionAt.BackColor = SystemColors.Control;
             lblDecisionAt.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDecisionAt.Location = new Point(879, 123);
+            lblDecisionAt.Location = new Point(883, 123);
             lblDecisionAt.Name = "lblDecisionAt";
             lblDecisionAt.Size = new Size(131, 30);
             lblDecisionAt.TabIndex = 10;
@@ -181,7 +183,7 @@
             lblFilePath.AutoSize = true;
             lblFilePath.BackColor = SystemColors.Control;
             lblFilePath.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFilePath.Location = new Point(879, 167);
+            lblFilePath.Location = new Point(887, 167);
             lblFilePath.Name = "lblFilePath";
             lblFilePath.Size = new Size(127, 30);
             lblFilePath.TabIndex = 11;
@@ -311,19 +313,43 @@
             // txtEditorNoteText
             // 
             txtEditorNoteText.BackColor = SystemColors.ButtonHighlight;
-            txtEditorNoteText.Location = new Point(1042, 216);
+            txtEditorNoteText.Location = new Point(1042, 263);
             txtEditorNoteText.Multiline = true;
             txtEditorNoteText.Name = "txtEditorNoteText";
             txtEditorNoteText.ReadOnly = true;
             txtEditorNoteText.ScrollBars = ScrollBars.Vertical;
-            txtEditorNoteText.Size = new Size(628, 779);
+            txtEditorNoteText.Size = new Size(628, 732);
             txtEditorNoteText.TabIndex = 26;
+            // 
+            // lblFileText
+            // 
+            lblFileText.BackColor = SystemColors.ButtonHighlight;
+            lblFileText.Font = new Font("Segoe UI", 9F);
+            lblFileText.Location = new Point(1042, 216);
+            lblFileText.Name = "lblFileText";
+            lblFileText.RightToLeft = RightToLeft.No;
+            lblFileText.Size = new Size(628, 30);
+            lblFileText.TabIndex = 28;
+            lblFileText.Text = " ";
+            // 
+            // lblFile
+            // 
+            lblFile.AutoSize = true;
+            lblFile.BackColor = SystemColors.Control;
+            lblFile.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFile.Location = new Point(874, 216);
+            lblFile.Name = "lblFile";
+            lblFile.Size = new Size(140, 30);
+            lblFile.TabIndex = 27;
+            lblFile.Text = "Başvuru Tipi:";
             // 
             // ViewForm
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1752, 1029);
+            Controls.Add(lblFileText);
+            Controls.Add(lblFile);
             Controls.Add(txtEditorNoteText);
             Controls.Add(txtAuthorNoteText);
             Controls.Add(btnOpenFile);
@@ -383,5 +409,7 @@
         private Button btnOpenFile;
         private TextBox txtAuthorNoteText;
         private TextBox txtEditorNoteText;
+        private Label lblFileText;
+        private Label lblFile;
     }
 }

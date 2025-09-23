@@ -19,6 +19,7 @@ namespace EditorDesk.Application.Dto
         string? AuthorNote, // Yazar notu
         string? EditorNotes, // Editör notları
         string? FilePath,
-        string? EditorName = null
+        string? EditorName = null,
+        SourceType Source = SourceType.Belirtilmemis
     );
 }

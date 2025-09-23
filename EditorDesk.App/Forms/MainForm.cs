@@ -38,6 +38,7 @@ namespace EditorDesk.App
             public string AuthorName { get; set; } = string.Empty;
             public string AuthorEmail { get; set; } = string.Empty;
             public string Phone { get; set; } = string.Empty;
+            public string Source { get; set; } = string.Empty;
             public string Title { get; set; } = string.Empty;
             public DateTime SubmittedAt { get; set; }
             public string Decision { get; set; } = string.Empty;
@@ -75,6 +76,7 @@ namespace EditorDesk.App
                 AuthorName = x.AuthorName,
                 AuthorEmail = x.AuthorEmail,
                 Phone = x.Phone,
+                Source = x.Source.ToString(),
                 Title = x.Title,
                 SubmittedAt = x.SubmittedAt,
                 Decision = x.Decision.ToString(),
